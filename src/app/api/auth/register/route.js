@@ -52,8 +52,6 @@ export async function POST(req) {
       );
     }
 
-    console.log("post/api/auth/register failed:", error);
-
     return NextResponse.json(
       {
         success: false,

@@ -18,7 +18,7 @@ class UserProfile {
         fullName: updateData.fullName || "",
         phone: updateData.phone || "",
         gender: updateData.gender || null,
-        businessName: updateData.businessName || "Default Business", // <-- Yahan dena zaroori hai agar schema me required hai
+        businessName: updateData.businessName || "Default Business", 
         ...updateData,
       },
     });

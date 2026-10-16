@@ -50,8 +50,6 @@ export async function POST(req) {
       );
     }
 
-    console.log("post/api/auth/resend-otp failed:", error);
-
     return NextResponse.json(
       {
         success: false,

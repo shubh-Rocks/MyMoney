@@ -70,7 +70,6 @@ const ProfileForm = () => {
     setIsUpdating(true);
 
     try {
-      // FIX: Yahan 'fullName: name' pass kiya hai taaki backend ko sahi value mile
       await apiClient.updateProfile({
         fullName: name,
         email,
@@ -163,18 +162,12 @@ const ProfileForm = () => {
                 disabled
                 className="w-full border border-gray-300 bg-gray-100 rounded-xl px-4 py-2 text-gray-500 cursor-not-allowed"
               />
-              {isEmailVerified ? (
+
+              <div className="bg-green-300 px-3 py-1 rounded-lg">
                 <span className="text-emerald-600 font-semibold text-xs whitespace-nowrap">
                   Verified ✓
                 </span>
-              ) : (
-                <button
-                  type="button"
-                  className="bg-amber-500 text-white text-xs px-3 py-2 rounded-xl hover:bg-amber-600 whitespace-nowrap transition-all"
-                >
-                  Verify Email
-                </button>
-              )}
+              </div>
             </div>
           </div>
 

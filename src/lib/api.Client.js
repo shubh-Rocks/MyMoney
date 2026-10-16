@@ -1,7 +1,6 @@
-// Apne ApiClient ki file ke upar yeh check add karein:
+
 const getBaseUrl = () => {
   if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL;
-  // Agar server-side par hai aur env variable nahi hai, toh localhost use karein
   if (typeof window === "undefined") {
     return process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
