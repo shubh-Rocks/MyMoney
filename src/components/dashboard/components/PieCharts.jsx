@@ -57,7 +57,7 @@ export default function PaymentPieChart({ isAnimationActive = true }) {
   }
 
   return (
-    <div className="relative w-40 h-38 flex items-center justify-center">
+    <div className="relative flex h-28 w-28 shrink-0 items-center justify-center sm:h-36 sm:w-36 lg:h-38 lg:w-40">
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie

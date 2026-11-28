@@ -5,14 +5,33 @@ import { ChevronDown, ChevronRight, ChevronUp, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import CustomAvatar from "../components/CustomAvatar";
+
+function getSidebarCollapsed() {
+  return document.cookie
+    .split(";")
+    .some((row) => row.trim() === "sidebar-collapsed=true");
+}
+
+function getServerSidebarCollapsed() {
+  return false;
+}
+
+function subscribeToSidebarCollapsed(callback) {
+  window.addEventListener("sidebar-collapsed-change", callback);
+  return () => window.removeEventListener("sidebar-collapsed-change", callback);
+}
 
 const Sidebar = () => {
   const { user: rawUser, isLoading, logout } = useAuth();
   const user = rawUser?.data?.user || rawUser?.user || rawUser;
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const collapsed = useSyncExternalStore(
+    subscribeToSidebarCollapsed,
+    getSidebarCollapsed,
+    getServerSidebarCollapsed,
+  );
   const pathname = usePathname();
   const dropdownRef = useRef(null);
   useEffect(() => {
@@ -27,22 +46,25 @@ const Sidebar = () => {
     };
   }, []);
 
-  useEffect(() => {
-    const saved = document.cookie
-      .split(";")
-      .find((row) => row.startsWith("sidebar-collapsed="));
-    if (saved) setCollapsed(saved.split("=")[1] === "true");
-  }, []);
-
   const toggleCollapsed = () => {
     const next = !collapsed;
-    setCollapsed(next);
     document.cookie = `sidebar-collapsed=${next};path=/; max-age=31536000`;
+    window.dispatchEvent(new Event("sidebar-collapsed-change"));
   };
 
   return (
+    <>
+    <nav className="fixed bottom-0 left-0 right-0 z-40 flex md:hidden items-stretch justify-around border-t border-[#0e3b53]/15 bg-white px-1 pb-[max(env(safe-area-inset-bottom),0.35rem)] pt-2 shadow-[0_-4px_18px_rgba(15,23,42,0.08)]">
+      {navItems.map((item) => {
+        const Icon = item.icon;
+        const active = pathname === item.href;
+        return <Link key={item.href} href={item.href} className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[10px] font-semibold leading-tight ${active ? "bg-green-50 text-green-700" : "text-slate-500"}`}><Icon size={19} strokeWidth={item.strokeWidth || 1.75} /><span className="max-w-full truncate">{item.label === "Recent Payments" ? "Payments" : item.label === "Subscriptions" ? "Plan" : item.label === "AI Dashboard" ? "Insights" : item.label}</span></Link>;
+      })}
+      {!isLoading && <button onClick={() => setIsDropdownOpen(!isDropdownOpen)} aria-label="Open account menu" className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[10px] font-semibold text-slate-500"><CustomAvatar fullName={user?.profile?.fullName} className="h-[19px] w-[19px]" /><span>Account</span></button>}
+      {isDropdownOpen && <div ref={dropdownRef} className="absolute bottom-full right-2 mb-2 w-60 rounded-xl border border-slate-200 bg-white p-2 text-sm shadow-xl"><p className="truncate px-3 py-2 font-semibold text-slate-800">{user?.profile?.fullName || user?.name || "User"}</p><Link href="/dashboard/profile" onClick={() => setIsDropdownOpen(false)} className="block rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-50">Edit profile</Link><button onClick={() => { setIsDropdownOpen(false); logout(); }} className="w-full rounded-lg px-3 py-2 text-left text-red-500 hover:bg-red-50">Log out</button></div>}
+    </nav>
     <aside
-      className={`shrink-0 h-screen sticky top-0 bg-white border-r border-[#0e3b53]/20 flex flex-col justify-between font-semibold transition-all duration-300 ease-in-out${collapsed ? "w-20" : "w-64"}`}
+      className={`hidden md:flex shrink-0 h-screen sticky top-0 bg-white border-r border-[#0e3b53]/20 flex-col justify-between font-semibold transition-all duration-300 ease-in-out${collapsed ? "w-20" : "w-64"}`}
     >
       <div className="flex flex-col">
         {/* logo and titlee */}
@@ -180,6 +202,7 @@ const Sidebar = () => {
         )}
       </div>
     </aside>
+    </>
   );
 };
 

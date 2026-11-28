@@ -93,7 +93,7 @@ export default function VoiceAssistanceCard() {
       onClick={
         isProcessing ? undefined : isRecording ? stopRecording : startRecording
       }
-      className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center gap-3.5 cursor-pointer hover:border-blue-500 hover:shadow-md transition"
+      className="min-w-0 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center gap-3.5 cursor-pointer hover:border-blue-500 hover:shadow-md transition"
     >
       <div className="relative w-11 h-11 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center shrink-0">
         {!isRecording && !isProcessing && (
@@ -109,7 +109,7 @@ export default function VoiceAssistanceCard() {
         )}
       </div>
 
-      <div>
+      <div className="min-w-0">
         <h4 className="text-[13.5px] font-bold">
           {isProcessing
             ? "Processing..."
@@ -118,7 +118,7 @@ export default function VoiceAssistanceCard() {
               : "Voice Assistant"}
         </h4>
 
-        <span className="text-[11.5px] text-slate-400">
+        <span className="break-words text-[11.5px] text-slate-400">
           {isProcessing
             ? "Understanding borrower details..."
             : isRecording

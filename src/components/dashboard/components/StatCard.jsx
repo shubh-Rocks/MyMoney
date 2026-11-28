@@ -14,7 +14,7 @@ const StatCard = ({
 }) => {
   return (
     <div
-      className={`${cardBg} ${border} ${borderColor} p-6 rounded-3xl shadow-sm flex flex-col justify-between w-full h-44`}
+      className={`${cardBg} ${border} ${borderColor} min-w-0 rounded-2xl p-3 shadow-sm flex flex-col justify-between w-full min-h-36 sm:h-44 sm:rounded-3xl sm:p-6`}
     >
       <div
         className={`w-12 h-12 rounded-2xl flex items-center justify-center ${iconBg}`}
@@ -25,13 +25,13 @@ const StatCard = ({
       <div>
         <p className="text-sm font-medium text-slate-500 mb-1">{title}</p>
         <h3 className={`text-2xl font-bold flex items-center ${textColor}`}>
-          <IndianRupeeIcon size={20} className="mr-0.5" />
-          {Number(amount).toLocaleString("en-IN")}
+          <IndianRupeeIcon size={17} className="mr-0.5 shrink-0 sm:h-5 sm:w-5" />
+          <span className="min-w-0 break-all text-lg sm:text-2xl">{Number(amount).toLocaleString("en-IN")}</span>
         </h3>
       </div>
 
       {subtitle && (
-        <p className="text-xs font-medium text-slate-400 mt-2">{subtitle}</p>
+        <p className="mt-2 break-words text-[10px] font-medium leading-snug text-slate-400 sm:text-xs">{subtitle}</p>
       )}
     </div>
   );

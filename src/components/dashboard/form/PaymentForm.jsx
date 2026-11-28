@@ -1,7 +1,7 @@
 import { apiClient } from "@/lib/api.Client";
 import { loanPaymentSchema } from "@/validations/loan.Payments.validation";
 import { X, CheckCircle2 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 const PaymentForm = ({ loanId, borrowerId, onClose }) => {
   const [loading, setLoading] = useState(false);
@@ -9,17 +9,10 @@ const PaymentForm = ({ loanId, borrowerId, onClose }) => {
   const [generalError, setGeneralError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  const [formData, setFormData] = useState({
-    loanId: "",
-    borrowerId: "",
-  });
-
-  useEffect(() => {
-    setFormData({
-      loanId: loanId || "",
-      borrowerId: borrowerId || "",
-    });
-  }, [loanId, borrowerId]);
+  const formData = {
+    loanId: loanId || "",
+    borrowerId: borrowerId || "",
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -110,9 +103,6 @@ const PaymentForm = ({ loanId, borrowerId, onClose }) => {
                 type="number"
                 readOnly
                 value={formData.loanId}
-                onChange={(e) =>
-                  setFormData({ ...formData, loanId: e.target.value })
-                }
                 className="w-full px-3 text-black py-2 border border-gray-300 rounded-lg text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
               />
               {fieldErrors.loanId && (
@@ -130,9 +120,6 @@ const PaymentForm = ({ loanId, borrowerId, onClose }) => {
                 type="number"
                 readOnly
                 value={formData.borrowerId}
-                onChange={(e) =>
-                  setFormData({ ...formData, borrowerId: e.target.value })
-                }
                 className="w-full px-3 text-black py-2 border border-gray-300 rounded-lg text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
               />
               {fieldErrors.borrowerId && (

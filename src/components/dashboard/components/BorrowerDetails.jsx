@@ -72,14 +72,14 @@ const BorrowerDetails = () => {
   });
 
   return (
-    <div className="flex flex-col gap-5 mx-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 p-2 rounded-2xl border-b border-gray-100 bg-white">
-        <div className="flex items-center bg-gray-100 p-1 rounded-xl overflow-x-auto">
+    <div className="mx-0 flex min-w-0 flex-col gap-4 sm:mx-2 sm:gap-5 lg:mx-5">
+      <div className="flex min-w-0 flex-col items-stretch justify-between gap-3 rounded-2xl border-b border-gray-100 bg-white p-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+        <div className="flex max-w-full items-center overflow-x-auto rounded-xl bg-gray-100 p-1">
           {["All", "Today", "This Week", "This Month"].map((tab) => (
             <button
               key={tab}
               onClick={() => setSelectedTab(tab)}
-              className={`px-4 py-2 text-sm font-medium rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+              className={`px-3 py-2 text-xs font-medium rounded-lg transition-all whitespace-nowrap cursor-pointer sm:px-4 sm:text-sm ${
                 selectedTab === tab
                   ? "bg-white text-emerald-600 shadow-sm"
                   : "text-gray-500 hover:text-gray-900"
@@ -89,11 +89,11 @@ const BorrowerDetails = () => {
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="grid min-w-0 grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
           <select
             value={paymentMethodFilter}
             onChange={(e) => setPaymentMethodFilter(e.target.value)}
-            className="px-3 py-2 text-sm bg-white border border-gray-200 rounded-xl text-gray-700 focus:outline-none focus:border-emerald-500 cursor-pointer"
+            className="min-w-0 w-full px-3 py-2 text-sm bg-white border border-gray-200 rounded-xl text-gray-700 focus:outline-none focus:border-emerald-500 cursor-pointer sm:w-auto"
           >
             <option value="">All Payment Methods</option>
             <option value="BANK_TRANSFER">Bank Transfer</option>
@@ -104,7 +104,7 @@ const BorrowerDetails = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 text-sm bg-white border border-gray-200 rounded-xl text-gray-700 focus:outline-none focus:border-emerald-500 cursor-pointer"
+            className="min-w-0 w-full px-3 py-2 text-sm bg-white border border-gray-200 rounded-xl text-gray-700 focus:outline-none focus:border-emerald-500 cursor-pointer sm:w-auto"
           >
             <option value="">All Statuses</option>
             <option value="PARTIALLY_PAID">Partially Paid</option>
@@ -113,9 +113,9 @@ const BorrowerDetails = () => {
         </div>
         <ExcelExportButton />
       </div>
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden p-6">
+      <div className="min-w-0 overflow-hidden rounded-2xl border border-gray-100 bg-white p-3 shadow-sm sm:p-5 lg:p-6">
         <div className="flex flex-col gap-1 mb-6">
-          <h2 className="font-bold text-2xl text-gray-900">All Payments</h2>
+          <h2 className="font-bold text-xl text-gray-900 sm:text-2xl">All Payments</h2>
           <p className="text-sm text-gray-500 font-medium">
             184 payments this month ·{" "}
             <span className="text-emerald-600 font-semibold">
@@ -124,8 +124,8 @@ const BorrowerDetails = () => {
           </p>
         </div>
 
-        <div className="overflow-x-auto w-full rounded-xl border border-gray-100">
-          <table className="w-full text-left border-collapse">
+        <div className="w-full overflow-x-auto rounded-xl border border-gray-100">
+          <table className="w-full min-w-[680px] text-left border-collapse">
             <thead>
               <tr className="bg-gray-50/75 border-b border-gray-100 text-xs font-semibold uppercase tracking-wider text-gray-500">
                 <th className="py-4 px-6">Borrower</th>

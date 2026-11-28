@@ -118,7 +118,7 @@ const MobileApp = () => {
         </h2>
 
         <p className="text-gray-600 text-sm sm:text-base mb-6">
-          Whether you're at your shop or at home, your records are always within
+          Whether you&apos;re at your shop or at home, your records are always within
           reach. Manage everything on the go—even without an internet
           connection.
         </p>
@@ -130,7 +130,7 @@ const MobileApp = () => {
           </h3>
           <p className="text-gray-500 text-sm sm:text-base">
             No internet? No problem. Record transactions anytime. Your data
-            automatically syncs once you're back online.
+            automatically syncs once you&apos;re back online.
           </p>
         </div>
 
@@ -151,7 +151,7 @@ const MobileApp = () => {
             Available in Hindi & English
           </h5>
           <p className="text-gray-500 text-sm sm:text-base">
-            Use the app in the language you're most comfortable with. Switch
+            Use the app in the language you&apos;re most comfortable with. Switch
             seamlessly between Hindi and English anytime.
           </p>
         </div>
