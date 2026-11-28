@@ -76,7 +76,7 @@ const SubscriptionCard = ({ title, text, money, button, isFirstButton }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl w-90 px-5 py-3 shadow-sm border border-gray-100 flex flex-col justify-between duration-300 hover:scale-105 hover:shadow-xl transition-transform">
+    <div className="bg-white rounded-xl w-full max-w-90 px-5 py-3 shadow-sm border border-gray-100 flex flex-col justify-between duration-300 hover:scale-105 hover:shadow-xl transition-transform">
       <div>
         <h2 className="font-semibold text-2xl text-gray-900">{title}</h2>
         <span className="font-normal text-xs text-gray-500">{text}</span>

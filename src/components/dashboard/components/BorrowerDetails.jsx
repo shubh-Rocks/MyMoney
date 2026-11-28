@@ -8,27 +8,38 @@ const BorrowerDetails = () => {
   const [payments, setPayments] = useState([]);
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loadedPage, setLoadedPage] = useState(null);
+  const loading = loadedPage !== page;
 
   const [selectedTab, setSelectedTab] = useState("All");
   const [paymentMethodFilter, setPaymentMethodFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
 
-  const fetchPayment = async (pageNumber) => {
-    try {
-      setLoading(true);
-      const data = await apiClient.recentPayments(pageNumber);
-      setPayments(data.recentPay.payments);
-      setPagination(data.recentPay.pagination);
-    } catch (error) {
-      console.error("failed to fetch the payments", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchPayment(page);
+    let isCurrentRequest = true;
+
+    async function fetchPayment() {
+      try {
+        const data = await apiClient.recentPayments(page);
+        if (isCurrentRequest) {
+          setPayments(data.recentPay.payments);
+          setPagination(data.recentPay.pagination);
+        }
+      } catch (error) {
+        if (isCurrentRequest) {
+          console.error("failed to fetch the payments", error);
+        }
+      } finally {
+        if (isCurrentRequest) {
+          setLoadedPage(page);
+        }
+      }
+    }
+
+    fetchPayment();
+    return () => {
+      isCurrentRequest = false;
+    };
   }, [page]);
 
   const filteredPayment = payments.filter((payment) => {

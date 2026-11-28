@@ -25,7 +25,7 @@ export default function KanbanColumn({
     <div
       onDragOver={onDragOver}
       onDrop={(e) => onDrop(e, column.key)}
-      className="bg-slate-100/70 rounded-2xl p-4 flex flex-col gap-4 border border-slate-200/60 min-h-[550px]"
+      className="min-w-0 bg-slate-100/70 rounded-2xl p-3 sm:p-4 flex flex-col gap-4 border border-slate-200/60 min-h-0 lg:min-h-[420px]"
     >
       {/* Column Header */}
       <div
@@ -38,7 +38,7 @@ export default function KanbanColumn({
       </div>
 
       {/* Cards List Container */}
-      <div className="flex flex-col gap-3 flex-1">
+      <div className="flex min-w-0 flex-col gap-3 flex-1">
         {columnLoans.map((loan) => (
           <LoanCard
             key={loan.id}

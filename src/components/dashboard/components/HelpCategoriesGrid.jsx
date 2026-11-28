@@ -1,6 +1,33 @@
 import React, { useState } from "react";
 import { ChevronRight, ChevronDown, Send } from "lucide-react";
 
+function FaqItem({ faq }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="border border-gray-200 rounded-2xl overflow-hidden transition-all duration-200">
+      <button
+        onClick={() => setIsOpen((open) => !open)}
+        className="w-full p-5 text-left font-semibold text-gray-900 flex items-center justify-between hover:bg-gray-50/80 transition-colors"
+      >
+        <span className="text-sm sm:text-base">{faq.q}</span>
+        <div
+          className={`w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 transition-transform duration-200 ${
+            isOpen ? "rotate-180 bg-[#10B981]/10 text-[#10B981]" : ""
+          }`}
+        >
+          <ChevronDown className="w-4 h-4" />
+        </div>
+      </button>
+      {isOpen && (
+        <div className="px-5 pb-5 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3 bg-gray-50/50">
+          {faq.a}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function HelpCategoriesGrid({
   helpCategories,
   faqList,
@@ -64,34 +91,9 @@ export default function HelpCategoriesGrid({
         </div>
 
         <div className="space-y-4">
-          {faqList.map((faq, idx) => {
-            const [isOpen, setIsOpen] = useState(false);
-            return (
-              <div
-                key={idx}
-                className="border border-gray-200 rounded-2xl overflow-hidden transition-all duration-200"
-              >
-                <button
-                  onClick={() => setIsOpen(!isOpen)}
-                  className="w-full p-5 text-left font-semibold text-gray-900 flex items-center justify-between hover:bg-gray-50/80 transition-colors"
-                >
-                  <span className="text-sm sm:text-base">{faq.q}</span>
-                  <div
-                    className={`w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 bg-[#10B981]/10 text-[#10B981]" : ""
-                    }`}
-                  >
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3 bg-gray-50/50">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {faqList.map((faq, idx) => (
+            <FaqItem key={faq.id ?? idx} faq={faq} />
+          ))}
         </div>
       </section>
 
@@ -102,7 +104,7 @@ export default function HelpCategoriesGrid({
             Still need help?
           </h2>
           <p className="text-sm sm:text-base text-gray-600">
-            Can't find what you're looking for? Our support team is here to
+            Can&apos;t find what you&apos;re looking for? Our support team is here to
             help.
           </p>
         </div>

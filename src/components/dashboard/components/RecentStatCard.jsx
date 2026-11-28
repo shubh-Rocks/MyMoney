@@ -37,7 +37,7 @@ const RecentStatCard = () => {
         <div className="">
           <PieChartDefaultIndex />
         </div>
-        <div className="flex flex-col w-80">
+        <div className="flex flex-col w-full lg:w-80 min-w-0">
           <h4 className="text-xl font-bold text-gray-900 ">
             Payment Method Breakdown
           </h4>

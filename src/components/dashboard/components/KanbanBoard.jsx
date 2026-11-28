@@ -152,16 +152,16 @@ export default function KanbanBoard({ searchTerm = "" }) {
   ];
 
   return (
-    <div className="p-6 bg-slate-50 min-h-screen">
-      <div className="flex justify-between items-center mb-6">
+    <div className="min-w-0 rounded-2xl bg-slate-50 p-3 sm:p-5 lg:p-6">
+      <div className="mb-4 flex flex-col items-start justify-between gap-2 sm:mb-6 sm:flex-row sm:items-center">
         <h2 className="text-xl font-bold text-slate-800">Loan Board</h2>
-        <span className="text-sm text-slate-500 flex items-center gap-1">
+        <span className="flex items-center gap-1 text-xs text-slate-500 sm:text-sm">
           ↕ Drag a card to update status
         </span>
       </div>
 
       {/* Columns Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
         {columns.map((col) => (
           <KanbanColumn
             key={col.key}

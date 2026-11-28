@@ -45,12 +45,12 @@ export default function LoanCard({ loan, onDragStart }) {
     <div
       draggable
       onDragStart={(e) => onDragStart(e, loan.id)}
-      className="bg-white rounded-xl p-4 border border-slate-200/80 cursor-grab active:cursor-grabbing hover:shadow-md transition-all relative group"
+      className="min-w-0 overflow-hidden bg-white rounded-xl p-3 sm:p-4 border border-slate-200/80 cursor-grab active:cursor-grabbing hover:shadow-md transition-all relative group [overflow-wrap:anywhere]"
     >
       {/* Card Header */}
       <div className="flex justify-between items-start mb-2">
-        <div>
-          <h4 className="font-semibold text-slate-900">{loan.borrowerName}</h4>
+        <div className="min-w-0">
+          <h4 className="break-words font-semibold text-slate-900">{loan.borrowerName}</h4>
 
           <p className="text-lg font-bold text-slate-900 mt-0.5">
             ₹{Number(loan.amount).toLocaleString("en-IN")}
@@ -106,7 +106,7 @@ export default function LoanCard({ loan, onDragStart }) {
             />
           </div>
 
-          <div className="flex justify-between text-[11px] text-slate-500">
+          <div className="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] text-slate-500">
             <span>₹{Number(loan.totalPaid).toLocaleString("en-IN")} paid</span>
 
             <span>
