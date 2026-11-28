@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💸 Lein Dein
+# 💸 MyMoney
 
 **Loan and collections management for small business owners.**
 Track borrowers, loans and repayments. Chase overdue balances. Forecast cash flow with AI.
@@ -26,7 +26,7 @@ Track borrowers, loans and repayments. Chase overdue balances. Forecast cash flo
 
 ## Table of Contents
 
-- [Why Lein Dein?](#why-lein-dein)
+- [Why MyMoney?](#why-lein-dein)
 - [Screenshots](#screenshots)
 - [Features](#features)
 - [Tech Stack](#tech-stack)

@@ -69,7 +69,7 @@ export default function PricingPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-3 lg:px-6">
       <h1 className="text-xl font-bold text-gray-800 tracking-tight sm:text-4xl">
-        Choose a plan that's right for your business
+        Choose a plan that&apos;s right for your business
       </h1>
       <p className="mt-2 mb-8 text-lg text-gray-600">
         Try out the basic plan risk-free for 30 days. Switch plans or cancel
@@ -97,7 +97,7 @@ export default function PricingPage() {
               Compare Plan Features
             </h3>
             <p className="text-sm text-gray-500 mt-1">
-              Detailed breakdown of what's included in each tier
+              Detailed breakdown of what&apos;s included in each tier
             </p>
           </div>
 

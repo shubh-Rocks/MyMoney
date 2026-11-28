@@ -1,7 +1,7 @@
 "use client"
 import ProfileForm from "@/components/dashboard/profileupdate/ProfileForm";
 
-export default function () {
+export default function ProfilePage() {
   return (
     <div className=" bg-[#f6f8fa] flex flex-col items-center justify-center h-screen gap-5">
       <h1 className="font-bold text-5xl ">Your Profile</h1>
